@@ -1,0 +1,57 @@
+<html>
+    <head>
+        <title>Lesson 36</title>
+    </head>
+    <body>
+        <div class="Wrapper">
+            <h1>Stopwatch</h1>
+        <p>
+            <span id="seconds">00</span>:<span id="milliseconds">00</span>
+        </p>
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+        </div>
+        <script>
+         window.onload = function(){
+            let seconds=0;
+            let milliseconds=0;
+            let interval=null;
+
+            var appendMS=document.getElementById("milliseconds");
+            var appendS=document.getElementById("seconds");
+            var bstart=document.getElementById("start");
+            var bstop=document.getElementById("stop");
+            var breset=document.getElementById("reset");
+            function startTimer(){
+                milliseconds++;
+                if(milliseconds<10){
+                    appendMS.innerHTML="0"+milliseconds;
+                }
+                else{
+                    appendMS.innerHTML=milliseconds;
+                }
+                if(milliseconds>99){
+                    seconds++;
+                    appendS.innerHTML=seconds<10?"0"+seconds:seconds;
+                    milliseconds=0;
+                }
+            }
+            bstart.onclick=function(){
+            clearInterval(interval);
+            interval=setInterval(startTimer,10);
+            };
+            bstop.onclick=function(){
+                clearInterval(interval);
+            }
+            breset.onclick=function(){
+              clearInterval(interval);
+              seconds=0;
+              milliseconds=0;
+              appendS.innerHTML="00";
+              appendMS.innerHTML="00";
+            };
+         }
+        </script>
+    </body>
+</html>
